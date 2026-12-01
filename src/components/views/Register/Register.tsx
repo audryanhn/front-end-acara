@@ -13,6 +13,7 @@ import {
 import Image from "next/image";
 import { Controller } from "react-hook-form";
 import useRegister from "./useRegister";
+import { cn } from "@/utils/cn";
 
 const Register = () => {
   // const [showPassword, setShowPassword] = useState(false);
@@ -56,6 +57,11 @@ const Register = () => {
             <Link href="/auth/login" className={"text-default"}>
               Login Here
             </Link>
+            {errors.root && (
+              <p className="text-default mb-2 font-medium">
+                {errors?.root?.message}
+              </p>
+            )}
           </Card.Description>
         </Card.Header>
         <Form onSubmit={handleSubmit(handleRegister)}>
@@ -64,21 +70,29 @@ const Register = () => {
               <Controller
                 name="fullName"
                 control={control}
-                render={({ ...field }) => (
+                render={({ field }) => (
                   <TextField
-                    {...field}
                     name="text"
                     type="text"
-                    className={"floating-field"}
 
                     isInvalid={errors.fullName !== undefined}
                   >
-                    <Label className="text-slate-500">Fullname</Label>
-                    <Input
-                      className={"border border-slate-300 py-4"}
-                      placeholder=""
-                      autoComplete="off"
-                    />
+                    <div className="floating-field">
+                      <Label
+                        className={cn(
+                          "text-slate-500",
+                          errors.fullName !== undefined && "text-default",
+                        )}
+                      >
+                        Fullname
+                      </Label>
+                      <Input
+                        {...field}
+                        className={"w-full border border-slate-300 py-4"}
+                        placeholder=""
+                        autoComplete="off"
+                      />
+                    </div>
                     <FieldError>{errors.fullName?.message}</FieldError>
                   </TextField>
                 )}
@@ -87,19 +101,28 @@ const Register = () => {
               <Controller
                 name="username"
                 control={control}
-                render={({ ...field }) => (
+                render={({ field }) => (
                   <TextField
-                    {...field}
                     name="text"
                     type="text"
-                    className={"floating-field"}
                     isInvalid={errors.username !== undefined}
                   >
-                    <Label className="text-slate-500">Username</Label>
-                    <Input
-                      className={"border border-slate-300 py-4"}
-                      placeholder=""
-                    />
+                    <div className="floating-field">
+                      <Label
+                        className={cn(
+                          "text-slate-500",
+                          errors.fullName !== undefined && "text-default",
+                        )}
+                      >
+                        Username
+                      </Label>
+                      <Input
+                        {...field}
+                        className={"w-full border border-slate-300 py-4"}
+                        placeholder=""
+                      />
+                    </div>
+                    <FieldError>{errors.username?.message}</FieldError>
                   </TextField>
                 )}
               />
@@ -107,20 +130,29 @@ const Register = () => {
               <Controller
                 name="email"
                 control={control}
-                render={({ ...field }) => (
+                render={({ field }) => (
                   <TextField
-                    {...field}
                     name="email"
                     type="email"
-                    className={"floating-field"}
                     isInvalid={errors.email !== undefined}
                   >
-                    <Label className="text-slate-500">Email</Label>
-                    <Input
-                      className={"border border-slate-300 py-4"}
-                      placeholder=""
-                      autoComplete="off"
-                    />
+                    <div className="floating-field">
+                      <Label
+                        className={cn(
+                          "text-slate-500",
+                          errors.fullName !== undefined && "text-default",
+                        )}
+                      >
+                        Email
+                      </Label>
+                      <Input
+                        {...field}
+                        className={"w-full border border-slate-300 py-4"}
+                        placeholder=""
+                        autoComplete="off"
+                      />
+                    </div>
+                    <FieldError>{errors.email?.message}</FieldError>
                   </TextField>
                 )}
               />
@@ -128,34 +160,44 @@ const Register = () => {
               <Controller
                 name="password"
                 control={control}
-                render={({ ...field }) => (
+                render={({ field }) => (
                   <TextField
-                    {...field}
                     name="password"
-                    className="floating-field relative"
                     isInvalid={errors.password !== undefined}
                   >
-                    <Label className="text-slate-500">Password</Label>
+                    <div className="floating-field">
+                      <Label
+                        className={cn(
+                          "text-slate-500",
+                          errors.fullName !== undefined && "text-default",
+                        )}
+                      >
+                        Password
+                      </Label>
 
-                    <Input
-                      type={visiblePassword.password ? "text" : "password"}
-                      placeholder=" "
-                      className="w-full border border-slate-300 py-4 pr-12"
-                    />
+                      <Input
+                        {...field}
+                        type={visiblePassword.password ? "text" : "password"}
+                        placeholder=" "
+                        className="w-full border border-slate-300 py-4 pr-12"
+                      />
 
-                    <button
-                      type="button"
-                      aria-label={
-                        visiblePassword.password
-                          ? "Hide password"
-                          : "Show password"
-                      }
-                      aria-pressed={visiblePassword.password}
-                      onClick={() => handleVisiblePassword("password")}
-                      className="absolute top-1/2 right-3 z-10 -translate-y-1/2 text-slate-500 transition-colors hover:text-slate-800"
-                    >
-                      {visiblePassword.password ? <EyeSlash /> : <Eye />}
-                    </button>
+                      <button
+                        type="button"
+                        aria-label={
+                          visiblePassword.password
+                            ? "Hide password"
+                            : "Show password"
+                        }
+                        aria-pressed={visiblePassword.password}
+                        onClick={() => handleVisiblePassword("password")}
+                        className="absolute top-1/2 right-3 z-10 -translate-y-1/2 text-slate-500 transition-colors hover:text-slate-800"
+                      >
+                        {visiblePassword.password ? <EyeSlash /> : <Eye />}
+                      </button>
+                    </div>
+
+                    <FieldError>{errors.password?.message}</FieldError>
                   </TextField>
                 )}
               />
@@ -163,28 +205,41 @@ const Register = () => {
               <Controller
                 name="confirmPassword"
                 control={control}
-                render={({ ...field }) => (
+                render={({ field }) => (
                   <TextField
-                    {...field}
                     name="password"
                     type={visiblePassword.confirmPassword ? "text" : "password"}
-                    className={"floating-field"}
 
                     isInvalid={errors.confirmPassword !== undefined}
                   >
-                    <Label className="text-slate-500">Confirm Password</Label>
-                    <Input
-                      placeholder=""
-                      className={"border border-slate-300 py-4"}
-                    />
+                    <div className="floating-field">
+                      <Label
+                        className={cn(
+                          "text-slate-500",
+                          errors.fullName !== undefined && "text-default",
+                        )}
+                      >
+                        Confirm Password
+                      </Label>
+                      <Input
+                        {...field}
+                        placeholder=""
+                        className={"w-full border border-slate-300 py-4"}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleVisiblePassword("confirmPassword")}
+                        className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-500 hover:text-slate-800"
+                      >
+                        {visiblePassword.confirmPassword ? (
+                          <EyeSlash />
+                        ) : (
+                          <Eye />
+                        )}
+                      </button>
+                    </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleVisiblePassword("confirmPassword")}
-                      className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-500 hover:text-slate-800"
-                    >
-                      {visiblePassword.confirmPassword ? <EyeSlash /> : <Eye />}
-                    </button>
+                    <FieldError>{errors.confirmPassword?.message}</FieldError>
                   </TextField>
                 )}
               />

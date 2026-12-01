@@ -57,7 +57,7 @@ const useRegister = () => {
       setError("root", { message: error.message });
     },
     onSuccess: () => {
-      router.push("auth/register/success");
+      router.push("/auth/register/success");
       reset();
     },
   });
