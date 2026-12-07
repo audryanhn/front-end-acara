@@ -1,3 +1,4 @@
+import { cn } from "@/utils/cn";
 import { Eye, EyeSlash } from "@gravity-ui/icons";
 import {
   Button,
@@ -13,7 +14,6 @@ import {
 import Image from "next/image";
 import { Controller } from "react-hook-form";
 import useRegister from "./useRegister";
-import { cn } from "@/utils/cn";
 
 const Register = () => {
   // const [showPassword, setShowPassword] = useState(false);
@@ -111,7 +111,7 @@ const Register = () => {
                       <Label
                         className={cn(
                           "text-slate-500",
-                          errors.fullName !== undefined && "text-default",
+                          errors.username !== undefined && "text-default",
                         )}
                       >
                         Username
@@ -140,7 +140,7 @@ const Register = () => {
                       <Label
                         className={cn(
                           "text-slate-500",
-                          errors.fullName !== undefined && "text-default",
+                          errors.email !== undefined && "text-default",
                         )}
                       >
                         Email
@@ -169,7 +169,7 @@ const Register = () => {
                       <Label
                         className={cn(
                           "text-slate-500",
-                          errors.fullName !== undefined && "text-default",
+                          errors.password !== undefined && "text-default",
                         )}
                       >
                         Password
@@ -216,7 +216,8 @@ const Register = () => {
                       <Label
                         className={cn(
                           "text-slate-500",
-                          errors.fullName !== undefined && "text-default",
+                          errors.confirmPassword !== undefined &&
+                            "text-default",
                         )}
                       >
                         Confirm Password

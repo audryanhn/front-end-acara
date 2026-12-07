@@ -31,10 +31,10 @@ interface ILogin {
 }
 
 export type {
-  IRegister,
   IActivation,
+  ILogin,
+  IRegister,
   JWTExtended,
   SessionExtended,
   UserExtended,
-  ILogin,
 };
