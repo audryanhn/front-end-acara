@@ -52,10 +52,10 @@ const Login = () => {
           <Card.Title className="text-default text-2xl font-bold">
             Login
           </Card.Title>
-          <Card.Description className="text-sm">
+          <Card.Description className="mt-2 text-sm">
             Don{"'"}t Have an Account?&nbsp;
             <Link href="/auth/register" className={"text-default"}>
-              Sign Up Here!
+              Register Here!
             </Link>
             {errors.root && (
               <p className="text-default mb-2 font-medium">
@@ -138,53 +138,11 @@ const Login = () => {
                   </TextField>
                 )}
               />
-
-              {/* <Controller
-                name="confirmPassword"
-                control={control}
-                render={({ field }) => (
-                  <TextField
-                    name="password"
-                    type={visiblePassword.confirmPassword ? "text" : "password"}
-
-                    isInvalid={errors.confirmPassword !== undefined}
-                  >
-                    <div className="floating-field">
-                      <Label
-                        className={cn(
-                          "text-slate-500",
-                          errors.fullName !== undefined && "text-default",
-                        )}
-                      >
-                        Confirm Password
-                      </Label>
-                      <Input
-                        {...field}
-                        placeholder=""
-                        className={"w-full border border-slate-300 py-4"}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => handleVisiblePassword("confirmPassword")}
-                        className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-500 hover:text-slate-800"
-                      >
-                        {visiblePassword.confirmPassword ? (
-                          <EyeSlash />
-                        ) : (
-                          <Eye />
-                        )}
-                      </button>
-                    </div>
-
-                    <FieldError>{errors.confirmPassword?.message}</FieldError>
-                  </TextField>
-                )}
-              /> */}
             </div>
           </Card.Content>
           <Card.Footer className="mt-8 flex flex-col gap-2">
             <Button className="bg-default w-full rounded-xl py-6" type="submit">
-              {isPendingLogin ? <Spinner color="current" /> : "Register"}
+              {isPendingLogin ? <Spinner color="current" /> : "Login"}
             </Button>
           </Card.Footer>
         </Form>
