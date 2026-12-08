@@ -53,9 +53,9 @@ const Login = () => {
             Login
           </Card.Title>
           <Card.Description className="text-sm">
-            Don {"'"}t Have an Account?&nbsp;
+            Don{"'"}t Have an Account?&nbsp;
             <Link href="/auth/register" className={"text-default"}>
-              Login Here
+              Sign Up Here!
             </Link>
             {errors.root && (
               <p className="text-default mb-2 font-medium">
@@ -83,7 +83,7 @@ const Login = () => {
                           errors.identifier !== undefined && "text-default",
                         )}
                       >
-                        identifier
+                        Username or Email
                       </Label>
                       <Input
                         {...field}

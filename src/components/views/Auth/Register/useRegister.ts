@@ -2,6 +2,7 @@ import authServices from "@/services/auth.service";
 import { IRegister } from "@/types/auth";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
 import { useRouter } from "next/router";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -54,7 +55,10 @@ const useRegister = () => {
   const { mutate: mutateRegister, isPending: isPendingRegister } = useMutation({
     mutationFn: registerService,
     onError(error) {
-      setError("root", { message: error.message });
+      console.log(error);
+      if (axios.isAxiosError(error)) {
+        setError("root", { message: error.response?.data?.meta?.message });
+      }
     },
     onSuccess: () => {
       router.push("/auth/register/success");
