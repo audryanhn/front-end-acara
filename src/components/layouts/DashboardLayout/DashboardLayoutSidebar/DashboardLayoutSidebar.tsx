@@ -61,7 +61,6 @@ const DashboardLayoutSidebar = (props: PropTypes) => {
       <div className="flex items-center p-1">
         <Button
           fullWidth
-
           size="lg"
           className={
             "text-default hover:bg-default-soft flex justify-start rounded-lg bg-transparent px-2 py-1.5 hover:text-white"

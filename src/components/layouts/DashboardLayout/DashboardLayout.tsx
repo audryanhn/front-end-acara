@@ -10,7 +10,7 @@ interface propTypes {
 }
 
 const DashboardLayout = (props: propTypes) => {
-  const { children, title = "Acara | Dashboard", type = "member" } = props;
+  const { children, title = "Acara | Dashboard", type = "admin" } = props;
   const [open, setOpen] = useState(false);
 
   return (
