@@ -37,7 +37,10 @@ const useLogin = () => {
       redirect: false,
       callbackUrl,
     });
-    return result;
+
+    if (result?.error && result.status === 401) {
+      throw new Error("Your username and password is not match");
+    }
   };
 
   const { mutate: mutateLogin, isPending: isPendingLogin } = useMutation({

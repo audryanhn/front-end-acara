@@ -1,9 +1,8 @@
 import environments from "@/config/environment";
-import CredentialsProvider from "next-auth/providers/credentials";
-import { JWTExtended, SessionExtended, UserExtended } from "@/types/auth";
 import authServices from "@/services/auth.service";
-import { access } from "fs";
+import { JWTExtended, SessionExtended, UserExtended } from "@/types/auth";
 import NextAuth from "next-auth";
+import CredentialsProvider from "next-auth/providers/credentials";
 
 export default NextAuth({
   session: {
@@ -22,27 +21,33 @@ export default NextAuth({
       async authorize(
         credentials: Record<"identifier" | "password", string> | undefined,
       ): Promise<UserExtended | null> {
-        const { identifier, password } = credentials as {
-          identifier: string;
-          password: string;
-        };
+        try {
+          const { identifier, password } = credentials as {
+            identifier: string;
+            password: string;
+          };
 
-        const result = await authServices.login({ identifier, password });
-        const accessToken = result.data.data;
+          const result = await authServices.login({ identifier, password });
+          const accessToken = result.data.data;
 
-        const me = await authServices.me(accessToken);
-        const user = me.data.data;
-        console.log(me);
+          console.log(result);
 
-        if (
-          accessToken &&
-          result.status === 200 &&
-          user._id &&
-          me.status === 200
-        ) {
-          user.accessToken = accessToken;
-          return user;
-        } else {
+          const me = await authServices.me(accessToken);
+          const user = me.data.data;
+          console.log(me);
+
+          if (
+            accessToken &&
+            result.status === 200 &&
+            user._id &&
+            me.status === 200
+          ) {
+            user.accessToken = accessToken;
+            return user;
+          } else {
+            return null;
+          }
+        } catch (error) {
           return null;
         }
       },
