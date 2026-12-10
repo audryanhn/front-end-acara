@@ -1,5 +1,5 @@
 import PageHead from "@/components/commons/PageHead";
-import { Fragment, ReactNode } from "react";
+import { ReactNode } from "react";
 
 interface propTypes {
   title?: string;
@@ -9,12 +9,12 @@ interface propTypes {
 const AuthLayout = (props: propTypes) => {
   const { title = "acara", children } = props;
   return (
-    <Fragment>
+    <div className="flex min-h-screen w-full items-center justify-center gap-10">
       <PageHead title={title}></PageHead>
       <section className="w-full items-center justify-center p-6">
         {children}
       </section>
-    </Fragment>
+    </div>
   );
 };
 
